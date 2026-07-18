@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Camp Shutout · Leg-Wrestling Championship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#140f22; --panel:#1e1733; --panel2:#191325;
+    --line:rgba(243,236,221,0.12);
+    --purple:#8A63C9; --gold:#E7B24A; --red:#D9503A;
+    --cream:#F3ECDD; --muted:#9C90B8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:radial-gradient(120% 80% at 50% -10%, #2a1f47 0%, var(--bg) 55%);
+    color:var(--cream); font-family:"Archivo",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+  }
+  button{font-family:inherit; cursor:pointer;}
+
+  /* nav */
+  .nav{position:sticky; top:0; z-index:20; background:rgba(20,15,34,0.88);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-in{max-width:1040px; margin:0 auto; padding:8px 16px; display:flex;
+    align-items:center; justify-content:space-between; gap:10px;}
+  .brand{display:flex; align-items:center; gap:8px; color:var(--cream);}
+  .brand span{font-family:"Anton"; letter-spacing:1px; font-size:18px;}
+  .tabs{display:flex; gap:6px;}
+  .tab{border:none; border-radius:999px; padding:7px 13px; font-size:12.5px;
+    font-weight:700; background:rgba(243,236,221,0.06); color:var(--muted);}
+  .tab.on{background:var(--purple); color:var(--cream);}
+  .tab:active{transform:scale(0.96);}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:20px 18px 60px;}
+  .fade{animation:fade .4s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  /* hero */
+  .hero{position:relative; text-align:center; padding:14px 0 4px; overflow:hidden;}
+  .sky{position:absolute; left:50%; top:-6px; transform:translateX(-50%);
+    width:min(560px,120%); z-index:0; opacity:.9; pointer-events:none;}
+  .crest{position:relative; z-index:1; display:flex; justify-content:center; margin-bottom:6px;}
+  .eyebrow{position:relative; z-index:1; font-size:11.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--muted); font-weight:700;}
+  h1.title{position:relative; z-index:1; font-family:"Anton"; font-weight:400;
+    font-size:clamp(40px,11vw,80px); line-height:.94; margin:8px 0 12px; letter-spacing:.5px;}
+  .honor{position:relative; z-index:1; font-size:14.5px; color:var(--muted);
+    line-height:1.55; max-width:600px; margin:0 auto 6px;}
+  .honor b{color:var(--cream);}
+
+  /* wampum belt divider */
+  .belt-div{display:block; width:100%; max-width:440px; height:24px; margin:16px auto;}
+
+  .kick{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0;}
+  .kick .c{flex:1 1 130px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:16px; text-align:center;}
+  .kick .n{font-family:"Anton"; font-size:40px; line-height:1; color:var(--gold);}
+  .kick .l{font-size:12px; color:var(--muted); margin-top:4px; font-weight:600;}
+
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; justify-content:center;}
+  .cta{border:none; background:var(--red); color:var(--cream); font-weight:800;
+    font-size:16px; padding:14px 22px; border-radius:12px;}
+  .cta:hover{filter:brightness(1.06);} .cta:active{transform:translateY(1px);}
+
+  .status{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-top:14px; text-align:center;}
+  .status .h{font-family:"Anton"; font-size:18px; color:var(--gold);}
+
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px; margin-top:26px;}
+  .how{background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:18px;}
+  .how .num{font-family:"Anton"; font-size:24px; color:var(--red);}
+  .how .t{font-weight:800; font-size:16px; margin:6px 0;}
+  .how .b{font-size:13.5px; color:var(--muted); line-height:1.5;}
+
+  .infocard{margin-top:22px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
+  .infocard .h{font-family:"Anton"; font-size:18px; color:var(--gold); margin-bottom:4px;}
+  .p{font-size:14px; color:var(--cream); line-height:1.6; margin:0; opacity:.92;}
+  .p b{color:var(--cream);}
+  .rules{margin-top:14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:20px;}
+  .rules .h{font-family:"Anton"; font-size:18px; color:var(--gold); margin-bottom:6px;}
+
+  /* sections */
+  .sec-head{margin-bottom:14px;}
+  .sec-head h2{font-family:"Anton"; font-weight:400; font-size:34px; margin:6px 0 4px;}
+  .sec-head p{font-size:13.5px; color:var(--muted); margin:0; line-height:1.5; max-width:640px;}
+
+  .ghost{background:transparent; border:1px solid var(--line); color:var(--muted);
+    border-radius:10px; padding:11px 15px; font-size:13px; font-weight:600;}
+  .ghost:hover{border-color:var(--muted); color:var(--cream);}
+
+  /* groups */
+  .gGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:12px;}
+  .gCard{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px;}
+  .gCard.won{border-color:var(--gold);}
+  .gTop{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .gTag{font-family:"Anton"; font-size:16px; letter-spacing:1px; color:var(--gold);}
+  .gCount{font-size:11px; color:var(--muted); font-weight:700;}
+  .name{display:flex; align-items:center; gap:8px; width:100%; border:none; border-radius:9px;
+    padding:9px 8px; margin-bottom:3px; font-size:14px; text-align:left; background:transparent;
+    color:var(--cream);}
+  .name:hover{background:rgba(243,236,221,0.06);}
+  .name .mark{width:16px; text-align:center; font-weight:800; color:var(--muted);}
+  .name.won{background:var(--gold); color:var(--bg); font-weight:800;}
+  .name.won .mark{color:var(--bg);}
+  .name .flex{flex:1;}
+  .wtag{font-size:9.5px; font-weight:800; letter-spacing:1px; background:var(--bg);
+    color:var(--gold); padding:2px 6px; border-radius:5px;}
+  .mBtn{margin-top:6px; width:100%; font-size:12px; color:var(--muted); background:transparent;
+    border:1px dashed var(--line); border-radius:8px; padding:7px;}
+  .mList{margin-top:8px; font-size:12px; color:var(--muted);}
+  .mRow{display:flex; align-items:center; gap:8px; padding:3px 0;}
+  .mNum{width:16px; text-align:center; color:var(--purple); font-weight:800; font-size:11px;}
+  .mRow .a{flex:1; text-align:right;} .mRow .b{flex:1;}
+  .vs{font-family:"Anton"; font-size:11px; color:var(--red);}
+
+  /* bracket */
+  .belt{border-radius:14px; padding:14px 20px; margin-bottom:18px; border:1px solid var(--line);
+    display:flex; align-items:center; gap:14px; background:var(--panel2);}
+  .belt.lit{border:none; background:linear-gradient(100deg,var(--gold),#f2cd7c);
+    box-shadow:0 10px 40px rgba(231,178,74,.4);}
+  .belt .lab{font-size:11px; letter-spacing:4px; font-weight:800; color:var(--muted);}
+  .belt.lit .lab{color:var(--bg);}
+  .belt .who{font-family:"Anton"; font-size:20px; line-height:1; color:var(--muted); margin-top:4px;}
+  .belt.lit .who{font-size:28px; color:var(--bg);}
+
+  .bScroll{overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch;}
+  .bRow{display:flex; gap:14px; min-width:840px; padding-bottom:4px;}
+  .bCol{display:flex; flex-direction:column; flex:1; min-width:205px;}
+  .colHead{font-family:"Anton"; font-size:14px; letter-spacing:1px; color:var(--muted);
+    margin-bottom:10px; text-transform:uppercase;}
+  .matches{display:flex; flex-direction:column; justify-content:space-around; flex:1; gap:12px;}
+  .match{background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .match.final{border-color:var(--gold);}
+  .slot{display:flex; align-items:center; gap:6px; width:100%; border:none; padding:11px 12px;
+    font-size:13.5px; background:transparent; color:var(--cream); font-weight:600;}
+  .slot.top{border-bottom:1px solid var(--line);}
+  .slot.tbd{color:var(--muted); cursor:default;}
+  .slot.won{background:var(--gold); color:var(--bg); font-weight:800;}
+  .slot.dim{opacity:.4;}
+  .slot:hover:not(.tbd):not(.won){background:rgba(231,178,74,.12);}
+  .slot .nm{flex:1; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .seedTag{font-size:10px; color:var(--muted); font-weight:700;}
+  .swipe{font-size:12px; color:var(--muted); margin-top:10px;}
+
+  .foot{margin-top:34px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--muted); line-height:1.5;}
+
+  @media (prefers-reduced-motion:reduce){ .fade{animation:none;} *{transition:none !important;} }
+  ::-webkit-scrollbar{height:8px;}
+  ::-webkit-scrollbar-thumb{background:rgba(243,236,221,0.15); border-radius:8px;}
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-in">
+      <div class="brand" id="brandLogo"><span>SHUTOUT</span></div>
+      <div class="tabs">
+        <button class="tab" data-act="tab" data-view="overview">Overview</button>
+        <button class="tab" data-act="tab" data-view="groups">Groups</button>
+        <button class="tab" data-act="tab" data-view="bracket">Bracket</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="app"></div>
+
+<script>
+/* ============================================================= */
+/*  FIXED GROUPS — Chris Dadaian is locked into Group A.          */
+/*  16 groups (14 of 6, 2 of 5). No reshuffling.                 */
+/* ============================================================= */
+var LETTERS = "ABCDEFGHIJKLMNOP".split("");
+var GROUPS = [
+  ["Chris Dadaian","Justin Breckan","Kyle Ihn","Ryan Grady","Jordan Rosenfeld","Carson Shene"],
+  ["Stan Anderson","Jameson Kronser","Jeff Shuk","Sean Clancy","Izzy Seipold","Courtney Bain"],
+  ["Doug Cardosi","Brian Colicchia","Grace Wildeboer","Lili Berg","Myka Smith","Taylor Primack"],
+  ["Kaitlin Kelly","Courtney Johnson","Alexander Lundin","Stacey Kuhr","Liam Sowell","Jimmy Berna"],
+  ["Joe Zimka","James Pilkington","Garrett Loehr","Angel Escamilla","Weston Sprinkel","Larissa Likes"],
+  ["Toney Anderson","Liz Schulze","Serge Kikonda","Jaxon Tonley","Max Uribe","Cullen T"],
+  ["Nate Kitchell","Owen Johnson","Bill Steffen","Jude","Austin Waite","Caleb Trogdon"],
+  ["Jamison Yoder","Skylin Yates","Michael Bittner","Henry Eckert","Avery Weaver","Carly McCrumb"],
+  ["John Clark","Orry Killam","Cody Laurendi","Kylee Elliot","Sadie Wendt","Cece Villa"],
+  ["Eric Wiberg","Bailee Witt","Eric Haecker","Antonio Herrera","Emily Whyte","Robbie Bailey"],
+  ["Lauren Ellis","Peter Griggs","Ryan Thompson","Jeremiah Higgins","James Leone","Tyler Sodemann"],
+  ["Bulldog","Eric Klenofsky","Mac Wheeler","Josh Jones","Carly Sides","Meg Sodemann"],
+  ["Sawyer Jackman","Johannes Berghahn","Drew Moulton","Libby Kamp","Caroline Hague","Myikayla Morse"],
+  ["Casey Clark","Jack Bell","Nathan Wisbey","Nat Kindt","Abby Rounds","Gabe Zorilla"],
+  ["Benjamin Olson","Tristan Lain","Buzz","Tabi Lemens","Johanna Houtkooper"],
+  ["Andrew Percic","Aidan Montoure","Daniyal Rana","Jordan Rolon","Noah Greishaber"]
+];
+
+var KEY = "legwrestle_oneida_html_v1";
+var state = load() || { winners:{}, advances:{} };
+var currentView = "overview";
+var collapsed = {}; // gi -> true (matchups hidden)
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function combos(a){ var o=[]; for(var i=0;i<a.length;i++) for(var j=i+1;j<a.length;j++) o.push([a[i],a[j]]); return o; }
+function seedFor(i){ return state.winners[i] || null; }
+function feed(r,m){ return state.advances[r+"-"+m] || null; }
+function removeName(name){ for(var k in state.advances){ if(state.advances[k]===name) delete state.advances[k]; } }
+
+function crown(gi,name){
+  var prev = state.winners[gi];
+  if(prev===name){ delete state.winners[gi]; removeName(name); }
+  else { if(prev) removeName(prev); state.winners[gi]=name; }
+  save(); render();
+}
+function setWinner(round,m,name){
+  if(!name) return;
+  var key=round+"-"+m, old=state.advances[key];
+  if(old===name) return;
+  state.advances[key]=name;
+  if(old) removeName(old);
+  save(); render();
+}
+
+/* ---------- Oneida kastoweh emblem (2 feathers up, 1 down) ---------- */
+function feather(t){
+  return '<g transform="'+t+'">'
+    +'<path d="M0,-2 C -7,-16 -7,-40 0,-58 C 7,-40 7,-16 0,-2 Z" fill="#F3ECDD" stroke="#2a2038" stroke-width="1.3"/>'
+    +'<path d="M0,-40 C -4,-48 -4,-53 0,-58 C 4,-53 4,-48 0,-40 Z" fill="#3a2e22"/>'
+    +'<line x1="0" y1="-6" x2="0" y2="-50" stroke="#5b4a35" stroke-width="1.1"/>'
+    +'<ellipse cx="0" cy="-4" rx="3.6" ry="5" fill="#D9503A"/>'
+    +'</g>';
+}
+function kastoweh(size){
+  var ticks="", degs=[-42,-34,-26,-18,-9,0,9,18,26,34,42];
+  for(var i=0;i<degs.length;i++){
+    ticks+='<line x1="60" y1="88" x2="60" y2="'+(size>120?49:52)+'" stroke="rgba(243,236,221,0.28)" stroke-width="1.4" transform="rotate('+degs[i]+' 60 88)"/>';
+  }
+  var diamonds="", xs=[34,42,50,58,66,74,82,86];
+  xs=[35,45,55,65,75,85];
+  for(var d=0;d<xs.length;d++){
+    var cx=xs[d];
+    diamonds+='<polygon points="'+cx+',91 '+(cx+3.4)+',94.6 '+cx+',98.2 '+(cx-3.4)+',94.6" fill="#F3ECDD"/>';
+  }
+  return '<svg width="'+size+'" height="'+(size*1.07)+'" viewBox="0 0 120 132" role="img" aria-label="Oneida kastoweh">'
+    +'<path d="M30,88 Q60,42 90,88 Z" fill="#6d573f" stroke="#4a3a29" stroke-width="2"/>'
+    +ticks
+    +feather("translate(60,56) rotate(-20)")
+    +feather("translate(60,56) rotate(20)")
+    +feather("translate(70,60) rotate(202)")
+    +'<rect x="55" y="50" width="10" height="12" rx="2" fill="#2a2038"/>'
+    +'<rect x="27" y="86" width="66" height="18" rx="8" fill="#8A63C9" stroke="#4a3a29" stroke-width="1.5"/>'
+    +diamonds
+    +'</svg>';
+}
+
+/* ---------- sky-dome halo behind hero emblem (Haudenosaunee motif) ---------- */
+function skyDome(){
+  var beads="";
+  // arcs of beads over a dome
+  var rings=[ {r:150,o:.10}, {r:118,o:.16}, {r:86,o:.24} ];
+  var svg='<svg class="sky" viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">';
+  // horizon line
+  svg+='<line x1="20" y1="188" x2="380" y2="188" stroke="#8A63C9" stroke-width="2" opacity="0.5"/>';
+  for(var k=0;k<rings.length;k++){
+    var R=rings[k].r, op=rings[k].o;
+    svg+='<path d="M '+(200-R)+' 188 A '+R+' '+R+' 0 0 1 '+(200+R)+' 188" fill="none" stroke="#E7B24A" stroke-width="1.5" opacity="'+op+'"/>';
+    // beads along the arc
+    for(var a=0;a<=10;a++){
+      var ang=Math.PI*(a/10);
+      var x=200 - R*Math.cos(ang);
+      var y=188 - R*Math.sin(ang);
+      beads+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.2" fill="#8A63C9" opacity="'+(op+0.14)+'"/>';
+    }
+  }
+  // central ray
+  svg+='<line x1="200" y1="188" x2="200" y2="40" stroke="#E7B24A" stroke-width="1.5" opacity="0.22"/>';
+  svg+=beads+'</svg>';
+  return svg;
+}
+
+/* ---------- wampum belt divider ---------- */
+function wampum(){
+  var topDots="", botDots="";
+  for(var x=14;x<=426;x+=16){
+    topDots+='<circle cx="'+x+'" cy="5.5" r="2" fill="#F3ECDD" opacity="0.9"/>';
+    botDots+='<circle cx="'+x+'" cy="18.5" r="2" fill="#F3ECDD" opacity="0.9"/>';
+  }
+  // central linked diamonds (belt figures) — evokes wampum, not a copy of any specific belt
+  var mids="", cx=[150,180,220,250,290], y=12;
+  mids+='<line x1="120" y1="'+y+'" x2="320" y2="'+y+'" stroke="#F3ECDD" stroke-width="1.4" opacity="0.85"/>';
+  for(var i=0;i<cx.length;i++){
+    var c=cx[i];
+    mids+='<polygon points="'+c+',6.5 '+(c+6)+','+y+' '+c+',17.5 '+(c-6)+','+y+'" fill="#F3ECDD"/>';
+  }
+  return '<svg class="belt-div" viewBox="0 0 440 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">'
+    +'<rect x="0" y="0" width="440" height="24" rx="5" fill="#5B3A82"/>'
+    +'<rect x="0" y="0" width="440" height="24" rx="5" fill="none" stroke="#8A63C9" stroke-width="1"/>'
+    +topDots+botDots+mids
+    +'</svg>';
+}
+
+/* ============================================================= */
+/*  VIEWS                                                        */
+/* ============================================================= */
+function overview(){
+  var decided = Object.keys(state.winners).filter(function(k){return state.winners[k];}).length;
+  var champ = state.advances["f-0"] || null;
+  var champBlock = champ
+    ? '<div class="belt lit" style="justify-content:center; max-width:520px; margin:0 auto;">'
+        + kastoweh(44)
+        + '<div><div class="lab">CHAMPION</div><div class="who">'+champ+'</div></div></div>'
+    : '<div class="status"><div class="h">Nothing decided yet</div>'
+        + '<p class="p" style="margin-top:6px;">The groups and every matchup are set. No winners are drawn — you record each result live. <b>'+decided+'/16</b> group winners in so far.</p></div>';
+
+  return '<div class="fade">'
+    + '<section class="hero">'
+      + skyDome()
+      + '<div class="crest">'+kastoweh(184)+'</div>'
+      + '<div class="eyebrow">Camp Shutout · Stevens Point, Wisconsin</div>'
+      + '<h1 class="title">LEG-WRESTLING<br><span style="color:var(--gold)">CHAMPIONSHIP</span></h1>'
+      + '<p class="honor">Held in honor of the <b>Oneida Nation</b> — Onʌyoteˀa·ká, the People of the Standing Stone, of the Haudenosaunee Confederacy.</p>'
+      + wampum()
+    + '</section>'
+    + '<div class="kick">'
+      + '<div class="c"><div class="n">9:00</div><div class="l">PM · first whistle today</div></div>'
+      + '<div class="c"><div class="n">94</div><div class="l">staff on the mat</div></div>'
+      + '<div class="c"><div class="n">16</div><div class="l">groups → 1 belt</div></div>'
+    + '</div>'
+    + champBlock
+    + '<div class="row"><button class="cta" data-act="tab" data-view="groups">Open the groups →</button></div>'
+    + '<div class="grid3">'
+      + how("01","The draw is set","94 staff are split into 16 fixed groups, and every round-robin matchup inside each group is listed. Winners are wide open.")
+      + how("02","Wrestle each group","Run the matchups in your group however you like. When someone actually wins the group, tap their name to crown them.")
+      + how("03","Knockout to the belt","The 16 group winners feed the bracket — round of 16, quarters, semis, final. Tap the winner of each match to move them on.")
+    + '</div>'
+    + '<div class="infocard">'+kastoweh(78)
+      + '<div><div class="h">About the emblem</div>'
+      + '<p class="p">The mark is a <b>kastoweh</b> (gustoweh), the Haudenosaunee headdress — not a Plains war bonnet. Turkey and grouse feathers cover the cap, and the eagle feathers name the nation: the Oneida wear <b>two feathers pointing up and one pointing down</b>. The band and belt follow wampum — purple and white quahog shell.</p></div>'
+    + '</div>'
+    + '<div class="rules"><div class="h">How leg wrestling works</div>'
+      + '<p class="p">Two wrestlers lie flat on their backs, side by side, hips together but pointed opposite ways — head to toe. Arms hook at the elbow. On the count, both swing their inside leg up. First swing counts, second counts, and on the <b style="color:var(--gold)">third</b> you hook your opponent\'s raised leg and flip them over. Roll them and you take the fall.</p></div>'
+    + '</div>';
+}
+function how(n,t,b){
+  return '<div class="how"><div class="num">'+n+'</div><div class="t">'+t+'</div><div class="b">'+b+'</div></div>';
+}
+
+function groups(){
+  var out='<div class="fade"><div class="sec-head"><h2>Groups &amp; matchups</h2>'
+    + '<p>Every matchup inside each group is listed. Wrestle them out, then tap the winner to crown the group. Groups are fixed — nothing reshuffles.</p></div>';
+  var anyHidden = GROUPS.some(function(_,i){return collapsed[i];});
+  out += '<button class="ghost" style="margin-bottom:14px;" data-act="toggleAll">'
+    + (anyHidden ? 'Show all matchups' : 'Collapse all matchups') + '</button>';
+  out += '<div class="gGrid">';
+  GROUPS.forEach(function(members,gi){
+    var winner = state.winners[gi];
+    var pairs = combos(members);
+    var show = !collapsed[gi];
+    out += '<div class="gCard'+(winner?' won':'')+'">'
+      + '<div class="gTop"><div class="gTag">GROUP '+LETTERS[gi]+'</div>'
+      + '<div class="gCount">'+members.length+' in · '+pairs.length+' matches</div></div>';
+    members.forEach(function(name){
+      var w = winner===name;
+      out += '<button class="name'+(w?' won':'')+'" data-act="crown" data-gi="'+gi+'" data-name="'+name+'">'
+        + '<span class="mark">'+(w?'★':'·')+'</span><span class="flex">'+name+'</span>'
+        + (w?'<span class="wtag">WINNER</span>':'') + '</button>';
+    });
+    out += '<button class="mBtn" data-act="toggle" data-gi="'+gi+'">'
+      + (show ? 'Hide matchups' : 'Show '+pairs.length+' matchups') + '</button>';
+    if(show){
+      out += '<div class="mList">';
+      pairs.forEach(function(p,i){
+        out += '<div class="mRow"><span class="mNum">'+(i+1)+'</span>'
+          + '<span class="a">'+p[0]+'</span><span class="vs">vs</span><span class="b">'+p[1]+'</span></div>';
+      });
+      out += '</div>';
+    }
+    out += '</div>';
+  });
+  out += '</div></div>';
+  return out;
+}
+
+function bracket(){
+  var champ = state.advances["f-0"] || null;
+  var decided = Object.keys(state.winners).filter(function(k){return state.winners[k];}).length;
+
+  var cols = [
+    ["Round of 16", buildR16()],
+    ["Quarterfinals", buildRound("qf","16",4)],
+    ["Semifinals", buildRound("sf","qf",2)],
+    ["Final", buildRound("f","sf",1)]
+  ];
+
+  var out='<div class="fade"><div class="sec-head"><h2>The bracket</h2><p>'
+    + (decided<16
+        ? 'Seeds fill in as you crown group winners ('+decided+'/16 in). Each match is A-winner vs B-winner — tap a name once they\'ve won.'
+        : 'All 16 seeds in. Tap the winner of each match to advance them to the belt.')
+    + '</p></div>';
+
+  out += '<div class="belt'+(champ?' lit':'')+'">'
+    + (champ?kastoweh(40):'')
+    + '<div><div class="lab">THE BELT</div><div class="who">'+(champ||'Undecided')+'</div></div></div>';
+
+  out += '<div class="bScroll"><div class="bRow">';
+  cols.forEach(function(col){
+    out += '<div class="bCol"><div class="colHead">'+col[0]+'</div><div class="matches">';
+    col[1].forEach(function(mt){ out += matchHTML(mt); });
+    out += '</div></div>';
+  });
+  out += '</div></div><div class="swipe">← swipe the bracket sideways to see every round →</div></div>';
+  return out;
+}
+function buildR16(){
+  var arr=[];
+  for(var m=0;m<8;m++){
+    arr.push({round:"16",m:m,a:seedFor(2*m),b:seedFor(2*m+1),
+      aTag:"Grp "+LETTERS[2*m], bTag:"Grp "+LETTERS[2*m+1]});
+  }
+  return arr;
+}
+function buildRound(round,from,count){
+  var arr=[];
+  for(var m=0;m<count;m++){
+    arr.push({round:round,m:m,a:feed(from,2*m),b:feed(from,2*m+1),aTag:null,bTag:null});
+  }
+  return arr;
+}
+function matchHTML(mt){
+  var winner = state.advances[mt.round+"-"+mt.m] || null;
+  var isFinal = mt.round==="f";
+  function slot(name,tag,top){
+    var cls="slot"+(top?" top":"");
+    if(!name) cls+=" tbd";
+    else if(winner===name) cls+=" won";
+    else if(winner) cls+=" dim";
+    var attrs = name ? ' data-act="advance" data-round="'+mt.round+'" data-m="'+mt.m+'" data-name="'+name+'"' : '';
+    return '<button class="'+cls+'"'+attrs+'>'
+      + '<span class="nm">'+(name||"TBD")+'</span>'
+      + (tag && !winner ? '<span class="seedTag">'+tag+'</span>' : '')
+      + (winner===name ? '<span>▲</span>' : '')
+      + '</button>';
+  }
+  return '<div class="match'+(isFinal?' final':'')+'">'
+    + slot(mt.a,mt.aTag,true) + slot(mt.b,mt.bTag,false) + '</div>';
+}
+
+/* ============================================================= */
+/*  RENDER + EVENTS                                              */
+/* ============================================================= */
+function render(){
+  document.getElementById("brandLogo").innerHTML = kastoweh(30) + '<span>SHUTOUT</span>';
+  var app = document.getElementById("app");
+  if(currentView==="overview") app.innerHTML = overview();
+  else if(currentView==="groups") app.innerHTML = groups();
+  else app.innerHTML = bracket();
+  app.innerHTML += '<div class="foot">Results save in this browser. Blank until you tap the winners in — groups are fixed and cannot be reshuffled.</div>';
+
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.classList.toggle("on", t.getAttribute("data-view")===currentView);
+  });
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  if(act==="tab"){ currentView = el.getAttribute("data-view"); render(); }
+  else if(act==="crown"){ crown(parseInt(el.getAttribute("data-gi"),10), el.getAttribute("data-name")); }
+  else if(act==="advance"){ setWinner(el.getAttribute("data-round"), parseInt(el.getAttribute("data-m"),10), el.getAttribute("data-name")); }
+  else if(act==="toggle"){ var gi=el.getAttribute("data-gi"); collapsed[gi]=!collapsed[gi]; render(); }
+  else if(act==="toggleAll"){
+    var anyHidden = GROUPS.some(function(_,i){return collapsed[i];});
+    GROUPS.forEach(function(_,i){ collapsed[i] = anyHidden ? false : true; });
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
